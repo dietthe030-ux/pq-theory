@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Exact vertex-build and miss-inspection lower bounds matching treeAtProg_isChargeBound in ExtractorCost",
+  "claim": "Proves lower bounds matching the upstream upper bounds in MerkleTreeExtractor (VCVio.CryptoFoundations.MerkleTree.ExtractorCost): (1) every valid IsChargeBound c for treeAtProg on any skeleton s with leafCount l satisfies (2*l - 1) * p.node <= c, proving the vertex-build term of treeAtProg_isChargeBound is improvable; and (2) for any log containing no entry matching (addr, root), every valid IsChargeBound c for childrenProg satisfies log.length * p.inspect <= c, proving the per-query inspection bound is exact.",
+  "novelty": "Adds deterministic execution-trace lower bounds complementing the upstream upper bound treeAtProg_isChargeBound in ExtractorCost.lean, with zero custom definitions in the public theorem statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/ExtractorCost.lean",
+      "relationship": "Proves upper bound treeAtProg_isChargeBound; this proves the matching lower bounds on treeAtProg and childrenProg."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/tree/research",
+      "relationship": "Zero overlap with existing PRs targeting ExtractorCost."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "CDHZ25 Merkle extraction complexity accounting."
+    }
+  ],
+  "research_direction": "Summit T1: Tight running-time bounds for deterministic Merkle transcript extraction.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/ExtractorCost.lean",
+        "title": "VCVio MerkleTree/ExtractorCost.lean",
+        "authors": [
+          "VCVio Contributors"
+        ],
+        "relationship": "Defines treeAtProg, childrenProg, unknownTreeProg, and treeAtProg_isChargeBound.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "Defines private exact trace charge evalCharge under treeAtImpl, proves evalCharge <= c for any IsChargeBound c, proves evalCharge(unknownTreeProg s) = (2*leafCount-1)*p.node and treeWithProg >= (2*leafCount-1)*p.node, and proves childrenProg executes log.length*p.inspect on misses."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-extractor-cost-exact-lower-bounds.json",
+    "reproduce": "open-agent check research/submissions/merkle-extractor-cost-exact-lower-bounds.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x795756554a2D15a8FF4D414160b192462C4453a0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqtExtractorCostTightness.result establishing matching lower bounds for Merkle extractor cost."
+  },
+  "limitations": "Covers deterministic treeAtImpl evaluation of treeAtProg and miss logs for childrenProg."
+}
